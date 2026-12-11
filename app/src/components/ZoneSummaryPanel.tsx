@@ -45,17 +45,20 @@ export function ZoneSummaryPanel(p: Props) {
         ))}
       </div>
 
-      <div className="zone-row total">
-        <div className="zone-row-head">
-          <b>{t.summary.whole}</b>
-          <span className="pct">{fmtPct(pick(all))}</span>
+      {/* with a single zone the total would only repeat its row */}
+      {p.zones.length > 1 && (
+        <div className="zone-row total">
+          <div className="zone-row-head">
+            <b>{t.summary.whole}</b>
+            <span className="pct">{fmtPct(pick(all))}</span>
+          </div>
+          <ProgressBar pct={pick(all)} />
+          <div className="muted small">
+            {t.summary.plots(all.plotCount)}
+            {all.excludedReviewArea > 0 && <> · {t.summary.excluded(fmtArea(all.excludedReviewArea))}</>}
+          </div>
         </div>
-        <ProgressBar pct={pick(all)} />
-        <div className="muted small">
-          {t.summary.plots(all.plotCount)}
-          {all.excludedReviewArea > 0 && <> · {t.summary.excluded(fmtArea(all.excludedReviewArea))}</>}
-        </div>
-      </div>
+      )}
 
       <ul className="zone-list">
         {p.zones.map((z) => {
@@ -65,7 +68,7 @@ export function ZoneSummaryPanel(p: Props) {
               <button className={`zone-row ${p.selectedZone === z.zone ? 'selected' : ''}`} onClick={() => p.onZoneClick(z.zone)}>
                 <div className="zone-row-head">
                   <span>
-                    <span className="swatch" style={{ background: config.landuseColors[z.landuse_code] }} />
+                    {z.landuse_code && <span className="swatch" style={{ background: config.landuseColors[z.landuse_code] }} />}
                     <b>{z.zone}</b> <span className="muted small">{t.summary.plots(s?.plotCount ?? 0)}</span>
                   </span>
                   <span className="pct">{fmtPct(s ? pick(s) : null)}</span>

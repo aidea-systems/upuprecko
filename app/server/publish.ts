@@ -1,7 +1,7 @@
 /**
- * Server side of publishing: POST /api/publish commits the ownership document to
- * app/data/ownership.json on the main branch through the GitHub Contents API. Vercel then builds and
- * deploys the site with the new data.
+ * Server side of publishing: POST /api/publish commits the ownership document of one project to its file
+ * (app/data/ownership.json for Prečko, see PROJECT_FILES) on the main branch through the GitHub Contents
+ * API. Vercel then builds and deploys the site with the new data.
  *
  * Neither the document nor any token is ever written to a log.
  */
@@ -10,7 +10,20 @@ import type { FeatureEdit, OwnershipDoc, PlotRecord, RegistryInfo, Resolution } 
 import { sameSecret } from './ossParcel.js';
 
 const GITHUB = 'https://api.github.com';
-const FILE_PATH = 'app/data/ownership.json';
+/**
+ * The ownership file of every project, by project slug. A request that names no project is Prečko's.
+ * The slugs are those of PROJECTS in src/lib/projects.ts (a unit test keeps the two lists the same).
+ */
+export const PROJECT_FILES: Readonly<Record<string, string>> = {
+  precko: 'app/data/ownership.json',
+  trogir: 'app/data/ownership.trogir.json',
+};
+const DEFAULT_PROJECT = 'precko';
+/** Start of the commit message, by project slug. */
+const COMMIT_SUBJECT: Readonly<Record<string, string>> = {
+  precko: 'Update ownership from land registry',
+  trogir: 'Update Trogir ownership',
+};
 const BRANCH = 'main';
 const USER_AGENT = 'plot-ownership-map/1.0';
 /** Largest request body accepted. */
@@ -204,8 +217,8 @@ async function github(step: GithubError['step'], deps: Required<Pick<PublishDeps
 }
 
 /** The published file as it is on the main branch now: its text and the blob sha needed to replace it. */
-async function readPublished(deps: Required<Pick<PublishDeps, 'fetchImpl'>> & { githubToken: string }, repo: string): Promise<{ text: string; sha: string }> {
-  const url = `${GITHUB}/repos/${repo}/contents/${FILE_PATH}?ref=${BRANCH}`;
+async function readPublished(deps: Required<Pick<PublishDeps, 'fetchImpl'>> & { githubToken: string }, repo: string, filePath: string): Promise<{ text: string; sha: string }> {
+  const url = `${GITHUB}/repos/${repo}/contents/${filePath}?ref=${BRANCH}`;
   const r = await github('read', deps, url, { method: 'GET', accept: 'application/vnd.github+json' });
   if (!r.ok) throw new GithubError('read', r.status);
   const meta = (await r.json().catch(() => null)) as { sha?: unknown; content?: unknown; encoding?: unknown } | null;
@@ -234,8 +247,9 @@ export function gate(method: string | undefined, token: string | undefined, deps
 }
 
 /**
- * POST with header X-Refresh-Token and body { doc, baseSavedAt }.
- * 405 other methods · 503 a variable is not set · 401 wrong/missing token · 400 not a valid body ·
+ * POST with header X-Refresh-Token and body { doc, baseSavedAt, project? } - project is the slug of the
+ * project whose file is replaced, Prečko when it is left out.
+ * 405 other methods · 503 a variable is not set · 401 wrong/missing token · 400 not a valid body or an unknown project ·
  * 409 the published file is not the one the caller started from (nothing is committed) ·
  * 422 the document would drop most of the published plots · 502/504 GitHub failed · 200 { ok, commit }.
  */
@@ -244,8 +258,13 @@ export async function publish(req: { method?: string; token?: string; body: unkn
   if (refused) return refused;
   if (!deps.githubToken || !deps.githubRepo) return { status: 503, body: { error: 'not_configured' } }; // gate() has checked; this is for the types
 
-  if (!isObj(req.body) || !onlyKeys(req.body, ['doc', 'baseSavedAt']) || typeof req.body.baseSavedAt !== 'string')
+  if (!isObj(req.body) || !onlyKeys(req.body, ['doc', 'baseSavedAt', 'project']) || typeof req.body.baseSavedAt !== 'string')
     return { status: 400, body: { error: 'invalid_body', detail: 'expected { doc, baseSavedAt }' } };
+  const project = req.body.project === undefined ? DEFAULT_PROJECT : req.body.project;
+  // only a known project: the name decides which file in the repository is replaced
+  if (typeof project !== 'string' || !Object.prototype.hasOwnProperty.call(PROJECT_FILES, project))
+    return { status: 400, body: { error: 'invalid_body', detail: 'unknown project' } };
+  const filePath = PROJECT_FILES[project];
   const checked = checkDoc(req.body.doc);
   if ('error' in checked) return { status: 400, body: { error: 'invalid_document', detail: checked.error } };
   const { doc } = checked;
@@ -254,7 +273,7 @@ export async function publish(req: { method?: string; token?: string; body: unkn
   const gh = { fetchImpl: deps.fetchImpl ?? fetch, githubToken: deps.githubToken };
 
   try {
-    const current = await readPublished(gh, deps.githubRepo);
+    const current = await readPublished(gh, deps.githubRepo, filePath);
     let published: { savedAt?: unknown; plots?: unknown } | null = null;
     try {
       published = JSON.parse(current.text);
@@ -268,8 +287,8 @@ export async function publish(req: { method?: string; token?: string; body: unkn
     const before = isObj(published?.plots) ? Object.keys(published.plots).length : 0;
     if (Object.keys(doc.plots).length * 2 < before) return { status: 422, body: { error: 'too_few_plots', detail: `the document has ${Object.keys(doc.plots).length} plots, the published file ${before}` } };
 
-    const message = `Update ownership from land registry (${commitDate((deps.now ?? (() => new Date()))())})`;
-    const put = await github('write', gh, `${GITHUB}/repos/${deps.githubRepo}/contents/${FILE_PATH}`, {
+    const message = `${COMMIT_SUBJECT[project] ?? `Update ${project} ownership`} (${commitDate((deps.now ?? (() => new Date()))())})`;
+    const put = await github('write', gh, `${GITHUB}/repos/${deps.githubRepo}/contents/${filePath}`, {
       method: 'PUT',
       accept: 'application/vnd.github+json',
       body: JSON.stringify({ message, content: Buffer.from(text, 'utf8').toString('base64'), sha: current.sha, branch: BRANCH }),

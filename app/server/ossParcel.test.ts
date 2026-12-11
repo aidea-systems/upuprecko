@@ -332,9 +332,13 @@ describe('the Node handler', () => {
 });
 
 describe('the allowlist', () => {
-  it('holds exactly the OSS parcel ids of the plots on the map', () => {
-    const plots: PlotsFC = JSON.parse(readFileSync(join(__dirname, '..', '..', 'upu-precko-zapad-map-data', 'plots.geojson'), 'utf8'));
-    const ids = plots.features.map((f) => f.properties.oss_parcel_id!).sort((a, b) => a - b);
+  it('holds exactly the OSS parcel ids of the plots on the maps of all projects', () => {
+    const ids = ['upu-precko-zapad-map-data', 'trogir-map-data']
+      .flatMap((dir) => (JSON.parse(readFileSync(join(__dirname, '..', '..', dir, 'plots.geojson'), 'utf8')) as PlotsFC).features)
+      .map((f) => f.properties.oss_parcel_id!)
+      .sort((a, b) => a - b);
+    expect(new Set(ids).size).toBe(ids.length); // no parcel is in two projects
     expect([...OSS_PARCEL_IDS]).toEqual(ids);
+    expect(OSS_PARCEL_IDS).toContain(17066011); // plot 1557, k.o. Trogir
   });
 });

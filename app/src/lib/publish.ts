@@ -5,6 +5,7 @@
 import type { OwnershipDoc } from '../types';
 import { strings as t } from '../i18n/strings';
 import { sortPlotNumbers } from './format';
+import { project } from '../project';
 
 export type PublishOutcome =
   | { kind: 'ok'; commit: string | null }
@@ -26,7 +27,8 @@ export async function publishDoc(doc: OwnershipDoc, baseSavedAt: string | null, 
     const r = await fetchImpl(API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Refresh-Token': token },
-      body: JSON.stringify({ doc, baseSavedAt: baseSavedAt ?? '' }),
+      // Prečko is the server's default; another project names itself so its own file is published
+      body: JSON.stringify({ doc, baseSavedAt: baseSavedAt ?? '', ...(project.slug === 'precko' ? {} : { project: project.slug }) }),
       cache: 'no-store',
       signal: ctl.signal,
     });

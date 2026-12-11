@@ -1,0 +1,31 @@
+Trogir ownership import, 11 Dec 2026 – Identifikacija_čestica_Trogir.xlsx checked against oss.uredjenazemlja.hr
+
+1557     subject   not_owned GRAD TROGIR (share unknown); OBNOVA POLJOPRIVREDNA ZADRUGA (share unknown)
+           ! corresponds to ZK plots of different owners – shares left empty
+1554     subject   not_owned OBNOVA POLJOPRIVREDNA ZADRUGA 1
+           ! ZK uložak 9539 (ZK plot 2025/2): shares differ – workbook "OBNOVA POLJOPRIVREDNA ZADRUGA 1/2", land registry "OBNOVA poljoprivredna zadruga 1"; the land registry is used
+           ! ZK uložak 9539 (ZK plot 2025/3): shares differ – workbook "OBNOVA POLJOPRIVREDNA ZADRUGA 1/3", land registry "OBNOVA poljoprivredna zadruga 1"; the land registry is used
+1556/1   subject   not_owned GRAD TROGIR 1
+1544     subject   not_owned ICTUS D.O.O. 1
+1543     subject   not_owned ICTUS D.O.O. 1
+13076    neighbour not_owned GRAD TROGIR - JAVNO DOBRO U OPĆOJ UPORABI 1
+6299/1   neighbour not_owned GRAD TROGIR 1
+1556/2   neighbour not_owned *OBNOVA* POLJOPRIVREDNA ZADRUGA TROGIR 1
+1536/1   neighbour not_owned ČARIJA MARKO 1
+1537/1   neighbour not_owned JURČEVIĆ IVANA 1
+1541     neighbour not_owned BAKICA IVANKA UD. JOZE 1
+1542     neighbour not_owned GAČINA VINKA 1
+1540/1   neighbour not_owned BAKICA ANTE 1
+1555/1   neighbour not_owned "OBNOVA" POLJOPRIVREDNA ZADRUGA (share unknown); ICTUS D.O.O. (share unknown)
+           ! ZK uložak 6194: pre-registration of ownership (predbilježba) for PROJEKT KRBAN d.o.o. (Z-13433/2022) – not in the workbook
+           ! ZK uložak 9831: pre-registration of ownership (predbilježba) for PROJEKT KRBAN d.o.o. (Z-15903/2026) – not in the workbook
+           ! corresponds to ZK plots of different owners – shares left empty
+1539     neighbour not_owned ROŽIĆ IVANKE POK. ŠPIRA 1/3; ROŽIĆ MARA 1/3; ROŽIĆ MARIJA 1/3
+1529/1   neighbour not_owned NAJEV IVAN 1/2; MIRAT TONKA 1/2
+1546/1   neighbour not_owned FRANA BRUNO 600/2311; FRANA ANTE 1711/2311
+           ! ZK uložak 7034 (ZK plot 2036/1): shares differ – workbook "FRANA BRUNO 1/2; FRANA ANTE 1/2", land registry "FRANA BRUNO 600/2311; Frana Ante 1711/2311"; the land registry is used
+           ! ZK uložak 7034: pending registration (plomba) Z-51237/2026 – the owners may be about to change
+1553     neighbour not_owned BILIĆ VINKO 1/2; BUMBAK MILEVA 1/2
+1532/10  neighbour not_owned MARINIĆ ANDREA 1
+
+19 plots imported; 4 with something to look at (marked "!").

@@ -2,9 +2,10 @@ import type { OwnershipDoc, PlotGeometry, PlotProps } from '../types';
 import { strings as t } from '../i18n/strings';
 import { effectiveShare, getRecord } from './ownership';
 import { resolveFeature, type ZoneStats } from './zoneStats';
+import { project } from '../project';
 
 const stamp = () => new Date().toISOString().slice(0, 10);
-const FILE_BASE = 'upu-precko-zapad-ownership';
+const FILE_BASE = `${project.fileBase}-ownership`;
 
 function download(blob: Blob, name: string) {
   const a = document.createElement('a');
@@ -42,7 +43,7 @@ export function exportGeojson(features: { properties: PlotProps; geometry: PlotG
       };
     }),
   };
-  download(new Blob([JSON.stringify(fc)], { type: 'application/geo+json' }), `upu-precko-zapad-plots-${stamp()}.geojson`);
+  download(new Blob([JSON.stringify(fc)], { type: 'application/geo+json' }), `${project.fileBase}-plots-${stamp()}.geojson`);
 }
 
 export type ReadResult = { kind: 'json'; data: unknown } | { kind: 'rows'; rows: Record<string, unknown>[] };

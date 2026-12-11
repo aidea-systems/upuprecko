@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "savedAt": "2026-12-11T10:02:37.139Z",
+  "plots": {
+    "1557": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "GRAD TROGIR",
+          "share": ""
+        },
+        {
+          "name": "OBNOVA POLJOPRIVREDNA ZADRUGA",
+          "share": ""
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – subject plot (predmetna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 3612 · area 8063 m² (cadastre) · KRBAN\nLand use (cadastre): ORANICA 2563 m², VRT 5000 m², PRILAZ 500 m²\nCadastre (possessors): *OBNOVA* POLJOPRIVREDNA ZADRUGA TROGIR 1\nLand registry: part of ZK plot 2025/1 · ZK uložak 8752 · GRAD TROGIR 1 – workbook: \"k.č. 1557 DIJELOM odgovara ZK č. 2025/1\"\nLand registry: ZK plot 2026 · ZK uložak 9539 · OBNOVA POLJOPRIVREDNA ZADRUGA 1 – workbook: \"k.č. 1557 odgovara ZK č. 2026\"\nThe cadastre and the land registry are not harmonised for this parcel and the cadastre on OSS links it to no ZK plot; the identification above is the workbook's (ZK stanje iz zahtjeva poslanog katastru Trogir).\nOwners shown: the owners of all the ZK plots above. How the plot divides between them is not known, so the shares are left empty.\nArea by the official borders: 8113 m² (+50 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1554": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "OBNOVA POLJOPRIVREDNA ZADRUGA",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – subject plot (predmetna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 3612 · area 1342 m² (cadastre) · KRBAN\nLand use (cadastre): SKLADIŠTE, Krban 46 m², PRILAZ 1296 m²\nCadastre (possessors): *OBNOVA* POLJOPRIVREDNA ZADRUGA TROGIR 1\nLand registry: part of ZK plot 2025/2 · ZK uložak 9539 · OBNOVA POLJOPRIVREDNA ZADRUGA 1 – workbook: \"k.č. 1554 DIJELOM odgovara ZK č. 2025/2\"\nLand registry: part of ZK plot 2025/3 · ZK uložak 9539 · OBNOVA POLJOPRIVREDNA ZADRUGA 1 – workbook: \"k.č. 1554 DIJELOM odgovara ZK č. 2025/3\"\nThe cadastre and the land registry are not harmonised for this parcel and the cadastre on OSS links it to no ZK plot; the identification above is the workbook's (ZK stanje iz zahtjeva poslanog katastru Trogir).\nOwners shown: the land-registry owners.\nArea by the official borders: 1383 m² (+41 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1556/1": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "GRAD TROGIR",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – subject plot (predmetna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 3612 · area 2471 m² (cadastre) · KRBAN\nLand use (cadastre): PUT 2471 m²\nCadastre (possessors): *OBNOVA* POLJOPRIVREDNA ZADRUGA TROGIR 1\nLand registry: part of ZK plot 2025/1 · ZK uložak 8752 · GRAD TROGIR 1 – workbook: \"k.č. 1556/1 DIJELOM odgovara ZK č. 2025/1\"\nThe cadastre and the land registry are not harmonised for this parcel and the cadastre on OSS links it to no ZK plot; the identification above is the workbook's (ZK stanje iz zahtjeva poslanog katastru Trogir).\nOwners shown: the land-registry owners.\nArea by the official borders: 2485 m² (+14 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1544": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "ICTUS D.O.O.",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – subject plot (predmetna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 278 · area 4831 m² (cadastre) · KRBAN\nLand use (cadastre): ORANICA 2831 m², VRT 2000 m²\nCadastre (possessors): BILIĆ VINKO 1/2; BUMBAK MILEVA 1/2\nLand registry: part of ZK plot 2031 · ZK uložak 2137 · ICTUS D.O.O. 1 – workbook: \"k.č. 1544 DIJELOM odgovara ZK č. 2031\"\nEncumbrances (List C) in ZK uložak 2137: založno pravo 816.640,00 EUR (Z-25400/2023) – 1. Na suvlasnički dio: 6 (32/36)\nThe cadastre and the land registry are not harmonised for this parcel and the cadastre on OSS links it to no ZK plot; the identification above is the workbook's (ZK stanje iz zahtjeva poslanog katastru Trogir).\nOwners shown: the land-registry owners.\nArea by the official borders: 4787 m² (-44 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1543": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "ICTUS D.O.O.",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – subject plot (predmetna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 278 · area 2369 m² (cadastre) · KRBAN\nLand use (cadastre): ORANICA 2269 m², KANAL 100 m²\nCadastre (possessors): BILIĆ VINKO 1/2; BUMBAK MILEVA 1/2\nLand registry: part of ZK plot 2031 · ZK uložak 2137 · ICTUS D.O.O. 1 – workbook: \"k.č. 1543 DIJELOM odgovara ZK č. 2031\"\nEncumbrances (List C) in ZK uložak 2137: založno pravo 816.640,00 EUR (Z-25400/2023) – 1. Na suvlasnički dio: 6 (32/36)\nThe cadastre and the land registry are not harmonised for this parcel and the cadastre on OSS links it to no ZK plot; the identification above is the workbook's (ZK stanje iz zahtjeva poslanog katastru Trogir).\nOwners shown: the land-registry owners.\nArea by the official borders: 2364 m² (-5 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "13076": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "GRAD TROGIR - JAVNO DOBRO U OPĆOJ UPORABI",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 6059 · area 693 m² (cadastre) · NC TG 056-8 RIMSKI PUT\nLand use (cadastre): NERAZVRSTANA CESTA 693 m²\nCadastre (possessors): GRAD TROGIR - JAVNO DOBRO U OPĆOJ UPORABI 1\nOwners shown: the cadastre's possessors. The workbook gives no land-registry (ZK) state for this plot, and the cadastre on OSS links it to no ZK plot.",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "6299/1": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "GRAD TROGIR",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 5279 · area 1941 m² (cadastre) · NC TG 056-1 RIMSKI PUT\nLand use (cadastre): NERAZVRSTANA CESTA 1941 m²\nCadastre (possessors): GRAD TROGIR 1\nOwners shown: the cadastre's possessors. The workbook gives no land-registry (ZK) state for this plot, and the cadastre on OSS links it to no ZK plot.\nArea by the official borders: 1923 m² (-18 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1556/2": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "*OBNOVA* POLJOPRIVREDNA ZADRUGA TROGIR",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 3612 · area 404 m² (cadastre) · KRBAN\nLand use (cadastre): OSTALO NEPLODNO 404 m²\nCadastre (possessors): *OBNOVA* POLJOPRIVREDNA ZADRUGA TROGIR 1\nOwners shown: the cadastre's possessors. The workbook gives no land-registry (ZK) state for this plot, and the cadastre on OSS links it to no ZK plot.\nArea by the official borders: 410 m² (+6 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1536/1": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "ČARIJA MARKO",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 2612 · area 1034 m² (cadastre) · KRBAN\nLand use (cadastre): VINOGRAD 999 m², GROMAČA 35 m²\nCadastre (possessors): ČARIJA MARKO 1\nOwners shown: the cadastre's possessors. The workbook gives no land-registry (ZK) state for this plot, and the cadastre on OSS links it to no ZK plot.\nArea by the official borders: 1048 m² (+14 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1537/1": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "JURČEVIĆ IVANA",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 6879 · area 1912 m² (cadastre) · KRBAN\nLand use (cadastre): GOSPODARSKA ZGRADA 27 m², MASLINIK 1885 m²\nCadastre (possessors): JURČEVIĆ IVANA 1\nLand registry: ZK plot 2049/1 · ZK uložak 7155 · JURČEVIĆ IVANA 1 – workbook: \"k.č. 1537/1 odgovara ZK č. 2049/1\"\nThe cadastre and the land registry are not harmonised for this parcel; the cadastre on OSS links it to the ZK plot(s) above.\nOwners shown: the land-registry owners.",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1541": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "BAKICA IVANKA UD. JOZE",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 5111 · area 1106 m² (cadastre) · KRBAN\nLand use (cadastre): PAŠNJAK 1106 m²\nCadastre (possessors): BAKICA IVANKA UD. JOZE 1\nLand registry: ZK plot 2048/3 · ZK uložak 7156 · BAKICA IVANKA UD. JOZE 1 – workbook: \"k.č. 1541 odgovara ZK č. 2048/3\"\nThe cadastre and the land registry are not harmonised for this parcel; the cadastre on OSS links it to the ZK plot(s) above.\nOwners shown: the land-registry owners.",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1542": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "GAČINA VINKA",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 4085 · area 1130 m² (cadastre) · KRBAN\nLand use (cadastre): PAŠNJAK 1130 m²\nCadastre (possessors): GAČINA VINKA 1\nOwners shown: the cadastre's possessors. The workbook gives no land-registry (ZK) state for this plot, and the cadastre on OSS links it to no ZK plot.\nArea by the official borders: 1067 m² (-63 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1540/1": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "BAKICA ANTE",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 3279 · area 1342 m² (cadastre) · KRBAN\nLand use (cadastre): KUĆA, KRBAN 140 m², DVORIŠTE 460 m², PAŠNJAK 742 m²\nCadastre (possessors): BAKICA ANTE 1\nOwners shown: the cadastre's possessors. The workbook gives no land-registry (ZK) state for this plot, and the cadastre on OSS links it to no ZK plot.\nArea by the official borders: 1419 m² (+77 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1555/1": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "\"OBNOVA\" POLJOPRIVREDNA ZADRUGA",
+          "share": ""
+        },
+        {
+          "name": "ICTUS D.O.O.",
+          "share": ""
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 3612 · area 9113 m² (cadastre) · KRBAN\nLand use (cadastre): ORANICA 1213 m², VRT 7000 m², GROMAČA 900 m²\nCadastre (possessors): *OBNOVA* POLJOPRIVREDNA ZADRUGA TROGIR 1\nLand registry: ZK plot 2027/4 · ZK uložak 6194 · \"OBNOVA\" POLJOPRIVREDNA ZADRUGA 1 – workbook: \"k.č. 1555/1 odgovara ZK č. 2027/4\"\nPre-registration of ownership (predbilježba) in ZK uložak 6194: PROJEKT KRBAN d.o.o. (Z-13433/2022)\nLand registry: ZK plot 2027/1 · ZK uložak 9831 · ICTUS D.O.O. 1\nPre-registration of ownership (predbilježba) in ZK uložak 9831: PROJEKT KRBAN d.o.o. (Z-15903/2026)\nLand registry: ZK plot 2027/2 · ZK uložak 9831 · ICTUS D.O.O. 1\nThe cadastre and the land registry are not harmonised for this parcel; the cadastre on OSS links it to the ZK plot(s) above.\nOwners shown: the owners of all the ZK plots above. How the plot divides between them is not known, so the shares are left empty.\nArea by the official borders: 9140 m² (+27 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1539": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "ROŽIĆ IVANKE POK. ŠPIRA",
+          "share": "1/3"
+        },
+        {
+          "name": "ROŽIĆ MARA",
+          "share": "1/3"
+        },
+        {
+          "name": "ROŽIĆ MARIJA",
+          "share": "1/3"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 1092 · area 3483 m² (cadastre) · KRBAN\nLand use (cadastre): ORANICA 1383 m², MASLINJAK 300 m², VINOGRAD 1300 m², PRILAZ 500 m²\nCadastre (possessors): ROŽIĆ IVANKA 1/3; ROŽIĆ PETAR 1/3; ROŽIĆ MARIJA 1/3\nLand registry: ZK plot 2046 · ZK uložak 8592 · ROŽIĆ IVANKE POK. ŠPIRA 1/3; ROŽIĆ MARA 1/3; ROŽIĆ MARIJA 1/3 – workbook: \"k.č. 1539 odgovara ZK č. 2046\"\nThe cadastre and the land registry are not harmonised for this parcel; the cadastre on OSS links it to the ZK plot(s) above.\nOwners shown: the land-registry owners.\nArea by the official borders: 3538 m² (+55 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1529/1": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "NAJEV IVAN",
+          "share": "1/2"
+        },
+        {
+          "name": "MIRAT TONKA",
+          "share": "1/2"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 879 · area 4296 m² (cadastre) · KRBAN\nLand use (cadastre): ORANICA 3196 m², VRT 200 m², gomila 900 m²\nCadastre (possessors): NAJEV IVAN 1/2; MIRAT TONKA 1/2\nOwners shown: the cadastre's possessors. The workbook gives no land-registry (ZK) state for this plot, and the cadastre on OSS links it to no ZK plot.\nArea by the official borders: 4285 m² (-11 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1546/1": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "FRANA BRUNO",
+          "share": "600/2311"
+        },
+        {
+          "name": "FRANA ANTE",
+          "share": "1711/2311"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 405 · area 2512 m² (cadastre) · Rimski put\nLand use (cadastre): POMOĆNA ZGRADA 28 m², STAMBENA ZGRADA, Trogir, Rimski put 1F 95 m², MASLINIK 2389 m²\nCadastre (possessors): FRANA ANTE 1\nLand registry: ZK plot 2036/1 · ZK uložak 7034 · FRANA BRUNO 600/2311; FRANA ANTE 1711/2311 – workbook: \"k.č. 1546/1 odgovara ZK č. 2036/1\"\nPending registrations (plombe) in ZK uložak 7034: Z-51237/2026\nThe cadastre and the land registry are not harmonised for this parcel; the cadastre on OSS links it to the ZK plot(s) above.\nOwners shown: the land-registry owners.",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1553": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "BILIĆ VINKO",
+          "share": "1/2"
+        },
+        {
+          "name": "BUMBAK MILEVA",
+          "share": "1/2"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 278 · area 2510 m² (cadastre) · KRBAN\nLand use (cadastre): VINOGRAD 2210 m², gomila 300 m²\nCadastre (possessors): BILIĆ VINKO 1/2; BUMBAK MILEVA 1/2\nOwners shown: the cadastre's possessors. The workbook gives no land-registry (ZK) state for this plot, and the cadastre on OSS links it to no ZK plot.\nArea by the official borders: 2541 m² (+31 m² against the area registered in the cadastre).",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    },
+    "1532/10": {
+      "status": "not_owned",
+      "owners": [
+        {
+          "name": "MARINIĆ ANDREA",
+          "share": "1"
+        }
+      ],
+      "ourShare": "0",
+      "contact": "",
+      "notes": "Source: Identifikacija_čestica_Trogir.xlsx – neighbouring plot (susjedna čestica); checked on OSS (oss.uredjenazemlja.hr) on 11 Dec 2026.\nk.o. Trogir · posjedovni list 457 · area 197 m² (cadastre) · KRBAN\nLand use (cadastre): ORANICA 197 m²\nCadastre (possessors): GUINA ANTE 1\nLand registry: ZK plot 2045/1 · ZK uložak 9696 · MARINIĆ ANDREA 1 – workbook: \"k.č. 1532/10 odgovara ZK č. 2045/1\"\nThe cadastre and the land registry are not harmonised for this parcel; the cadastre on OSS links it to the ZK plot(s) above.\nOwners shown: the land-registry owners.",
+      "updatedAt": "2026-12-11T10:02:37.139Z"
+    }
+  },
+  "reviews": {},
+  "edits": {}
+}

@@ -35,7 +35,8 @@ describe('displayStatus', () => {
     expect(displayStatus(undefined)).toBe('no_data');
   });
   it('has its own colour, and Negotiating keeps a different one', () => {
-    expect(config.statusColors.city).toBe('#facc15'); // yellow
+    expect(config.statusColors.city).toBe('#60a5fa'); // blue
+    expect(config.statusColors.negotiating).toBe('#facc15'); // yellow
     expect(new Set(Object.values(config.statusColors)).size).toBe(5);
   });
 });

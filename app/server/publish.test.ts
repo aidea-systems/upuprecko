@@ -5,7 +5,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { OwnershipDoc, PlotRecord } from '../src/types';
 import { normalizeDoc } from '../src/lib/ownership';
-import { checkDoc, createPublishHandler, fileText, MAX_BODY_BYTES, publish, type PublishDeps } from './publish';
+import { PROJECTS } from '../src/lib/projects';
+import { PROJECT_SETTINGS } from '../src/project';
+import { checkDoc, createPublishHandler, fileText, MAX_BODY_BYTES, publish, PROJECT_FILES, type PublishDeps } from './publish';
 
 const NOW = '2026-11-19T09:47:00.000Z';
 const BASE = '2026-11-17T15:42:07.167Z';
@@ -161,6 +163,37 @@ describe('publish: committing', () => {
     expect(written).toBe(JSON.stringify(doc, null, 2) + '\n');
     expect(normalizeDoc(JSON.parse(written))).toEqual(doc); // the app reads back exactly what was published
     expect(written).toContain('DONJE VRAPČE'); // UTF-8 survives
+  });
+
+  it('commits to the file of the project named in the request, and to no other', async () => {
+    const gh = fakeGithub(fileText(published()));
+    const doc = makeDoc();
+    const a = await publish(post({ doc, baseSavedAt: BASE, project: 'trogir' }), deps(gh));
+    expect(a).toEqual({ status: 200, body: { ok: true, commit: 'c0ffee1234567890', savedAt: NOW } });
+    expect(gh.calls.map((c) => `${c.method} ${c.url}`)).toEqual([
+      'GET https://api.github.com/repos/aidea-systems/upuprecko/contents/app/data/ownership.trogir.json?ref=main',
+      'PUT https://api.github.com/repos/aidea-systems/upuprecko/contents/app/data/ownership.trogir.json',
+    ]);
+    expect(gh.calls[1].body!.message).toBe('Update Trogir ownership (20 Nov 2026)');
+
+    // naming Prečko is the same as naming nothing
+    const gh2 = fakeGithub(fileText(published()));
+    expect((await publish(post({ doc, baseSavedAt: BASE, project: 'precko' }), deps(gh2))).status).toBe(200);
+    expect(gh2.calls[1].url).toBe('https://api.github.com/repos/aidea-systems/upuprecko/contents/app/data/ownership.json');
+    expect(gh2.calls[1].body!.message).toBe('Update ownership from land registry (20 Nov 2026)');
+  });
+
+  it('answers 400 for a project it does not know, and calls nothing', async () => {
+    const gh = fakeGithub(fileText(published()));
+    for (const project of ['zagreb', '', '../../README', 'constructor', '__proto__', 'Trogir', 5, null, ['trogir']])
+      expect(await publish(post({ doc: makeDoc(), baseSavedAt: BASE, project }), deps(gh)), String(project)).toEqual({ status: 400, body: { error: 'invalid_body', detail: 'unknown project' } });
+    expect(gh.calls).toHaveLength(0);
+  });
+
+  it('knows the ownership file of every project on the start screen', () => {
+    expect(Object.keys(PROJECT_FILES).sort()).toEqual(PROJECTS.map((p) => p.slug).sort());
+    for (const p of PROJECTS) expect(PROJECT_FILES[p.slug], p.slug).toBe(`app/${PROJECT_SETTINGS[p.slug].ownershipFile}`);
+    expect(new Set(Object.values(PROJECT_FILES)).size).toBe(PROJECTS.length);
   });
 
   it('answers 409 and commits nothing when the published file is not the one the caller started from', async () => {

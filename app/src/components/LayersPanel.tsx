@@ -1,10 +1,12 @@
 import { useRef } from 'react';
 import { DISPLAY_STATUSES } from '../types';
-import { config } from '../config';
+import { config, statusSwatch } from '../config';
 import { strings as t } from '../i18n/strings';
 import { fmtPct, lastUpdatedLabel } from '../lib/format';
 import type { Basemap, LayerVisibility, ViewMode } from './MapView';
 import type { Persistence } from '../storage/repository';
+import { homeUrl } from '../lib/projects';
+import { project } from '../project';
 
 interface Props {
   open: boolean;
@@ -73,6 +75,9 @@ export function LayersPanel(p: Props) {
     <aside className="panel left-panel">
       <header>
         <div>
+          <a className="projects-link" href={homeUrl()}>
+            ← {t.projects.all}
+          </a>
           <div className="app-title">{t.app.title}</div>
           <div className="muted small">{t.app.subtitle}</div>
         </div>
@@ -83,23 +88,26 @@ export function LayersPanel(p: Props) {
       </header>
 
       <section aria-label={t.layers.colourBy}>
-        <div className="segmented three">
-          {(
-            [
-              ['plots', t.layers.viewPlots],
-              ['zones', t.layers.viewZones],
-              ['landuse', t.layers.viewLanduse],
-            ] as [ViewMode, string][]
-          ).map(([v, label]) => (
-            <button key={v} className={p.viewMode === v ? 'on' : ''} onClick={() => p.onViewMode(v)}>
-              {label}
-            </button>
-          ))}
-        </div>
+        {/* a project without an urban plan has nothing else to colour by: plot status only */}
+        {project.hasPlan && (
+          <div className="segmented three">
+            {(
+              [
+                ['plots', t.layers.viewPlots],
+                ['zones', t.layers.viewZones],
+                ['landuse', t.layers.viewLanduse],
+              ] as [ViewMode, string][]
+            ).map(([v, label]) => (
+              <button key={v} className={p.viewMode === v ? 'on' : ''} onClick={() => p.onViewMode(v)}>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         {p.viewMode === 'plots' &&
           DISPLAY_STATUSES.map((s) => (
             <div className="legend-row" key={s}>
-              <i style={{ background: config.statusColors[s] }} />
+              <i style={statusSwatch(s)} />
               {t.status[s]} <span className="muted">{p.statusCounts[s] ?? 0}</span>
             </div>
           ))}
@@ -142,9 +150,13 @@ export function LayersPanel(p: Props) {
             [
               ['plots', t.layers.plots],
               ['zones', t.layers.zones],
-              ['roads', t.layers.roads],
-              ['boundary', t.layers.boundary],
-              ['focus', t.layers.focus],
+              ...(project.hasPlan
+                ? [
+                    ['roads', t.layers.roads],
+                    ['boundary', t.layers.boundary],
+                    ['focus', t.layers.focus],
+                  ]
+                : []),
               ...(p.hasReview ? [['review', `${t.layers.review} (${p.reviewOpen})`]] : []),
             ] as [keyof LayerVisibility, string][]
           ).map(([k, label]) => (
@@ -162,23 +174,27 @@ export function LayersPanel(p: Props) {
               </button>
             ))}
           </div>
-          <h2>{t.layers.lines}</h2>
-          <div className="legend-row">
-            <i className="line zone" style={{ background: config.zoneLineColor }} />
-            {t.layers.zoneBorder}
-          </div>
-          <div className="legend-row">
-            <i style={{ background: '#1e1b2e' }} />
-            {t.layers.roadArea}
-          </div>
-          <div className="legend-row">
-            <i className="line" style={{ background: '#ff4d4d' }} />
-            {t.layers.roadCarriageway}
-          </div>
-          <div className="legend-row">
-            <i className="line" style={{ background: '#f8fafc' }} />
-            {t.layers.roadEdge}
-          </div>
+          {project.hasPlan && (
+            <>
+              <h2>{t.layers.lines}</h2>
+              <div className="legend-row">
+                <i className="line zone" style={{ background: config.zoneLineColor }} />
+                {t.layers.zoneBorder}
+              </div>
+              <div className="legend-row">
+                <i style={{ background: '#1e1b2e' }} />
+                {t.layers.roadArea}
+              </div>
+              <div className="legend-row">
+                <i className="line" style={{ background: '#ff4d4d' }} />
+                {t.layers.roadCarriageway}
+              </div>
+              <div className="legend-row">
+                <i className="line" style={{ background: '#f8fafc' }} />
+                {t.layers.roadEdge}
+              </div>
+            </>
+          )}
         </div>
       </details>
 

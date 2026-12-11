@@ -1,16 +1,28 @@
+import { project } from '../project';
+
 /**
  * Every user-visible string. To translate to Croatian, copy this file,
  * translate the values and change `locale` to 'hr-HR'.
+ *
+ * The wording below is for a project with an urban plan (UPU Prečko-zapad). What another project calls
+ * differently is in PROJECT_WORDING at the end of the file.
  */
-export const strings = {
+const base = {
   locale: 'en-GB',
 
   app: {
-    title: 'UPU Prečko-zapad',
+    title: project.title,
     subtitle: 'Plot ownership',
     loading: 'Loading map data…',
     close: 'Close',
     loadError: 'Could not load data',
+  },
+
+  /** the start screen with one button per project (the names of the projects are in lib/projects.ts) */
+  projects: {
+    choose: 'Choose a project',
+    all: 'Projects',
+    pending: 'This project is being prepared.',
   },
 
   search: {
@@ -101,6 +113,7 @@ export const strings = {
     shareFromStatus: 'assumed 100 % because status is Owned',
     sharesSum: (sum: string) => `Owner shares add up to ${sum}, not 1.`,
     invalidShare: (v: string) => `"${v}" is not a valid share.`,
+    shareUnknown: 'share not known',
     ourShareInvalid: 'Our share must be a number between 0 and 1 (e.g. 1/2 or 50%).',
     includesReview: (ids: string) => `Includes resolved review shape(s): ${ids}`,
     resolvedFrom: (id: string) => `This shape was ${id}, assigned to this plot number.`,
@@ -198,7 +211,7 @@ export const strings = {
     exportImport: 'Export / import',
     lastUpdated: (when: string) => `Last updated: ${when}`,
     never: 'never',
-    savedFile: 'Saved to data/ownership.json',
+    savedFile: `Saved to ${project.ownershipFile}`,
     savedBrowser: 'Saved in this browser only – use Export JSON to keep a copy',
     unpublished: (n: number) => `${n} edit(s) saved in this browser only – Update publishes them`,
     saveFailed: 'Saving failed',
@@ -270,7 +283,7 @@ export const strings = {
     byHand: 'edited by hand',
     byHandHint: 'This record was set by hand on purpose. Tick it only if the land registry should replace it.',
     notOnePlot: 'Not a single official parcel on the map – cannot be checked.',
-    unlistedOibs: 'These owners match our company names, but their OIB is not in ourOwnerOibs (src/config.ts):',
+    unlistedOibs: 'These owners match our company names, but their OIB is not in ourOwnerOibs (src/project.ts):',
     nothingToApply: 'Nothing to save.',
     apply: (changes: number, publish: boolean) => (changes ? `Apply ${changes} change(s)` : 'Confirm') + (publish ? ' and publish' : ''),
     notComplete: 'The run did not go through every plot, so "Last updated" will not change.',
@@ -279,8 +292,8 @@ export const strings = {
     discard: 'Discard',
     // after Apply
     applied: (changes: number, unchanged: number) => `${changes} plot(s) updated; the check was noted on ${unchanged} unchanged plot(s).`,
-    remindBrowser: 'The data is saved in this browser only. To publish it: Export JSON, replace app/data/ownership.json with that file, commit and push.',
-    remindFile: 'The data is saved to data/ownership.json. Commit and push the file to publish it.',
+    remindBrowser: `The data is saved in this browser only. To publish it: Export JSON, replace app/${project.ownershipFile} with that file, commit and push.`,
+    remindFile: `The data is saved to ${project.ownershipFile}. Commit and push the file to publish it.`,
     // differences between the stored record and the land registry
     ownerAdded: (name: string, share: string) => `New owner: ${name} (${share})`,
     ownerRemoved: (name: string, share: string) => `No longer an owner: ${name} (was ${share})`,
@@ -344,4 +357,46 @@ export const strings = {
   },
 };
 
-export type Strings = typeof strings;
+export type Strings = typeof base;
+
+type Wording<T> = T extends (...args: never[]) => unknown ? T : T extends readonly unknown[] ? T : T extends object ? { [K in keyof T]?: Wording<T[K]> } : T;
+
+/**
+ * What a project calls differently from the wording above, by project slug.
+ * Trogir has no urban plan: its one "zone" is the outline of the subject plots (predmetne čestice) of the
+ * workbook, every other plot is a neighbouring plot (susjedna čestica), and the city is Trogir.
+ */
+const PROJECT_WORDING: Record<string, Wording<Strings>> = {
+  trogir: {
+    layers: { zones: 'Outline of the subject plots' },
+    status: { city: 'City of Trogir' },
+    plot: { zone: 'Group', noZone: 'Neighbouring plot', outsideUpu: 'Neighbouring plot', inUpu: 'in the subject plots' },
+    zone: { title: '', area: 'Area', allPlots: 'All subject plots', noPlots: 'No plots.' },
+    summary: { title: 'Summary', zones: 'Subject plots', whole: 'Subject plots' },
+    excel: {
+      zonesSheet: 'Groups',
+      plotCols: ['Plot number', 'Group', 'Area (m²)', 'Area in subject plots (m²)', 'Status', 'Owners', 'Shares', 'Our share', 'Contact', 'Notes', 'Last updated', 'Edited shape'],
+      zoneCols: [
+        'Group', 'Land use', 'Area (m²)', 'Plot area counted (m²)', 'Our area (m²)', '% owned by area',
+        'Plots', '% owned by count', 'Owned', 'Negotiating', 'Not owned', 'No data', 'Needs review – excluded (m²)',
+      ],
+    },
+  },
+};
+
+/** The wording with a project's own words put in; anything the project does not name stays as it is. */
+export function withWording<T>(words: T, own: Wording<T> | undefined): T {
+  if (!own) return words;
+  const out = { ...words } as Record<string, unknown>;
+  for (const [k, v] of Object.entries(own as Record<string, unknown>)) {
+    const cur = out[k];
+    const nested = typeof v === 'object' && v !== null && !Array.isArray(v) && typeof cur === 'object' && cur !== null && !Array.isArray(cur);
+    out[k] = nested ? withWording<object>(cur as object, v as Wording<object>) : v;
+  }
+  return out as T;
+}
+
+/** The wording of a project (for tests and tools); the app uses `strings`. */
+export const stringsFor = (slug: string): Strings => withWording<Strings>(base, PROJECT_WORDING[slug]);
+
+export const strings: Strings = stringsFor(project.slug);

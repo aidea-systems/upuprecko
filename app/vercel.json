@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["fra1"],
+  "rewrites": [{ "source": "/((?!api/)[^.]*)", "destination": "/index.html" }],
   "functions": {
     "api/oss-parcel.ts": { "maxDuration": 30 },
     "api/publish.ts": { "maxDuration": 30 }

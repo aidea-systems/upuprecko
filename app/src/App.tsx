@@ -3,6 +3,7 @@ import type maplibregl from 'maplibre-gl';
 import type { Feature, FeatureCollection } from 'geojson';
 import type { BoundaryFC, FeatureEdit, PlotGeometry, PlotProps, PlotRecord, PlotsFC, Polygon, ZoneProps, ZonesFC } from './types';
 import { config, zoneBand } from './config';
+import { project } from './project';
 import { strings as t } from './i18n/strings';
 import { bboxOf, cornerNeighbours, interiorPoint, shiftCollection, type BBox } from './lib/geo';
 import { applyEdits, checkRename, displayStatus, getRecord, normalizeDoc } from './lib/ownership';
@@ -46,11 +47,12 @@ type Popup =
 
 async function loadMapData(): Promise<MapData> {
   const get = async <T,>(f: string): Promise<T> => {
-    const r = await fetch(`${import.meta.env.BASE_URL}data/${f}`);
+    const r = await fetch(`${import.meta.env.BASE_URL}${project.dataDir}${f}`);
     if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
     return r.json();
   };
-  const optional = (f: string) => get<FeatureCollection>(f).catch(() => EMPTY_FC);
+  // the road layers belong to the urban plan; a project without one has no such files
+  const optional = (f: string) => (project.hasPlan ? get<FeatureCollection>(f).catch(() => EMPTY_FC) : Promise.resolve(EMPTY_FC));
   const { x, y } = config.geometryShiftMeters;
   const [plots, zones, boundary, areas, lines, labels] = await Promise.all([
     get<PlotsFC>('plots.geojson'),
@@ -93,7 +95,8 @@ export default function App() {
 
   const [map, setMap] = useState<maplibregl.Map | null>(null);
   const [popup, setPopup] = useState<Popup>(null);
-  const [layers, setLayers] = useState<LayerVisibility>({ plots: true, zones: true, roads: true, boundary: true, review: true, focus: true });
+  // without an urban plan there are no roads, and the boundary is the zone outline: nothing to draw or dim
+  const [layers, setLayers] = useState<LayerVisibility>({ plots: true, zones: true, roads: project.hasPlan, boundary: project.hasPlan, review: true, focus: project.hasPlan });
   const [editingId, setEditingId] = useState<string | null>(null);
   const [basemap, setBasemap] = useState<Basemap>('satellite');
   const [viewMode, setViewMode] = useState<ViewMode>('plots');
@@ -217,7 +220,19 @@ export default function App() {
     };
   }, [data, stats, calcMode, viewMode]);
 
-  const initialBounds = useMemo<BBox | null>(() => (data ? bboxOf(data.boundary.features.map((f) => f.geometry)) : null), [data]);
+  // first view: the plan area; without a plan every plot of the project, so its neighbouring plots are in
+  // view as well - but not the plots that are on the map only to show what lies around them
+  const initialBounds = useMemo<BBox | null>(
+    () =>
+      data
+        ? bboxOf(
+            project.hasPlan
+              ? data.boundary.features.map((f) => f.geometry)
+              : data.plots.features.filter((f) => !f.properties.context).map((f) => f.geometry),
+          )
+        : null,
+    [data],
+  );
 
   // ---------- navigation ----------
   const fit = useCallback(

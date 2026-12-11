@@ -4,5 +4,8 @@ app/dist/
 app/public/data/
 *.tmp
 
+# Python
+__pycache__/
+
 # Excel lock files
 ~$*

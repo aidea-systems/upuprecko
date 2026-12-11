@@ -1,16 +1,82 @@
-# UPU Prečko-zapad – plot ownership map
+# Plot ownership maps – UPU Prečko-zapad and Trogir
 
 React + Vite + TypeScript + MapLibre GL.
 
 ```
 npm install
-npm run dev      # http://localhost:5173  (copies ../upu-precko-zapad-map-data into public/data first)
+npm run dev      # http://localhost:5173  (copies the map data of both projects into public/data first); the maps are at /precko and /trogir
 npm test         # unit tests (percent-owned calculation, shares, import, land-registry refresh)
 npm run build    # static build in dist/
 ```
 
 The site is static except for two server functions used by the **Update** button (see below):
 `api/oss-parcel.ts` reads the land registry, `api/publish.ts` publishes the result.
+
+## The start screen and the projects
+
+The site holds more than one project. Its address (`/`) shows a black screen with one button per project;
+each project has an address of its own:
+
+- `/precko` – UPU Prečko-zapad, the map described in the rest of this file;
+- `/trogir` – Trogir: 19 plots in k.o. Trogir and the plots around them (see "Trogir" below).
+
+The buttons are ordinary links, so the browser's Back returns to the start screen; in a project, **← Projects**
+at the top of the menu does the same. An address that is not a project shows the start screen.
+
+- The list of projects (button text, address, order) is `PROJECTS` in `src/lib/projects.ts`.
+- Everything that differs between the projects is in `src/project.ts` (`PROJECT_SETTINGS`): title, where the
+  data is, who counts as "us", which owner is the city, and whether there is an urban plan. The wording that
+  differs is `PROJECT_WORDING` at the end of `src/i18n/strings.ts`. A page shows one project; which one is
+  read from the address when the page loads.
+- `src/Root.tsx` decides what an address shows. A project without a map (`hasMap: false`) gets a "being
+  prepared" page.
+- The map code is downloaded only when a project is opened, so the start screen appears at once. Because of that
+  `src/main.tsx` loads MapLibre's stylesheet before `styles.css` – keep that order, `styles.css` overrides parts of it.
+- `vercel.json` sends every address that is not a file or `/api/…` to `index.html`; without that rule
+  `/precko` opened directly (or reloaded) would be "404 not found" on the deployed site.
+
+### Trogir
+
+The same app with its own data. What is different:
+
+- **Plots.** The 19 plots of `Identifikacija_čestica_Trogir.xlsx`: 5 subject plots (predmetne čestice – 1543,
+  1544, 1554, 1556/1, 1557) and 14 neighbouring plots (susjedne čestice). Each is the official cadastral
+  parcel of k.o. Trogir (330779), unchanged. Source: the "Digital cadastre plan" package of the cadastral
+  municipality, published by DGU on OSS (`https://oss.uredjenazemlja.hr/oss/public/atom/ko-330779.zip`, open,
+  no login) – the same parcels as the INSPIRE service used for Prečko. The data and the scripts are in
+  `../trogir-map-data/` (`tools/fetch_cadastre.py`, `tools/build_plots.py`).
+- **The plots around them.** Every official parcel that shares a border with one of the 19 is on the map as
+  well – 57 parcels, among them 1545, the one neighbour of a subject plot that the workbook does not list.
+  They have no ownership data and **no colour**: only the border and the plot number. They can be clicked,
+  searched and edited like any plot; a plot takes its colour as soon as a status is set on it. In Trogir this
+  holds for every plot without data (`fillNoData: false` in `src/project.ts`; in Prečko such plots are
+  grey), and the legend shows "No data" with an empty box. These plots are marked `context` in
+  `plots.geojson`; the first view of the map is set by the workbook's plots only. Which parcels are added is
+  the constant `AROUND` in `tools/build_plots.py` (`'workbook'`: bordering any workbook plot; `'subject'`:
+  only those bordering a subject plot; `'none'`). A shared corner alone does not count as a border.
+- **No urban plan.** There are no zones, roads or plan boundary. The one "zone" is **Subject plots**: the
+  outline of the five subject plots together (two pieces – the narrow plot 1556/2 lies between 1556/1 and the
+  rest). The summary at the right shows percent owned of the subject plots; neighbouring plots are on the map
+  and in the lists but in no group. The colour switch, the road and boundary layers and their legend are
+  hidden (`hasPlan: false`).
+- **Ownership.** `data/ownership.trogir.json`, made by `../trogir-map-data/tools/import_ownership.py` from the
+  workbook, with every plot checked against OSS (cadastre record and land-registry units) on 11 Dec 2026.
+  Owners are the land-registry owners where the workbook names the ZK plot; where a plot corresponds to ZK
+  plots of different owners all of them are listed and the shares are left empty ("share not known");
+  where the workbook gives no ZK state, the cadastre possessors. Names only – no OIB or address is stored.
+  What the workbook and OSS say differently is in `../trogir-map-data/ownership_import_report.txt` and in the
+  notes of the plot.
+- **Who is "us".** Nobody yet: `ourOwners` of Trogir in `src/project.ts` is empty, so every plot is Not owned
+  (blue where the only owner is the City of Trogir; the plots around have No data). Set plots to Owned in the app, or add the company to
+  `ourOwners` (and to `OUR_OWNERS` in the import script).
+- **Update.** In k.o. Trogir the cadastre and the land registry are not harmonised, and OSS links a parcel to
+  no land-registry unit. Update therefore lists every Trogir plot (the 57 around included) under "Needs a
+  look" and proposes no change; ownership is brought up to date by hand or by running the import again.
+- **Files and keys of its own:** map data `public/data/trogir/`, ownership `data/ownership.trogir.json`, dev
+  API `/api/ownership?project=trogir`, browser copy `trogir.ownership.v1`, exports named `trogir-…`.
+  Prečko's are where they always were.
+
+Everything below describes the Prečko map; Trogir works the same way except as said above.
 
 ## The screen
 
@@ -23,10 +89,10 @@ The site is static except for two server functions used by the **Update** button
   (over the zone summary while they are open; × or Esc closes them). If the plot you click lies where the
   panel opens, the map moves it clear. Empty fields are left out and long notes show their first line until
   opened.
-- **Colours of the plots**: green Owned, blue Negotiating, red Not owned, grey No data – and **yellow for
+- **Colours of the plots**: green Owned, yellow Negotiating, red Not owned, grey No data – and **blue for
   plots of the City of Zagreb**. "City of Zagreb" is not a status you set: a plot is shown that way when its
   status is Not owned and every owner is the City (the owner's name contains one of `cityOwners` in
-  `src/config.ts`, i.e. "GRAD ZAGREB"). The legend, the zone details and the lists count these plots apart;
+  `src/project.ts`, i.e. "GRAD ZAGREB"). The legend, the zone details and the lists count these plots apart;
   the stored status stays Not owned, and the percent-owned figures and the Excel export are unchanged.
 - **On a phone** (or a window narrower than 900 px) the map fills the screen. Two buttons at the bottom open
   the menu and the zone list as sheets from the bottom; plot and zone details open the same way (instead of the panel at the right), one sheet at
@@ -35,9 +101,9 @@ The site is static except for two server functions used by the **Update** button
 
 ## Where the ownership data lives
 
-- **`data/ownership.json`** – the file in the repo. While `npm run dev` (or `npm run preview`)
-  is running, every save in the app writes this file; the previous version is kept as
-  `data/ownership.backup.json`. Commit `ownership.json` to keep history.
+- **`data/ownership.json`** – the file in the repo (Trogir: `data/ownership.trogir.json`). While `npm run dev`
+  (or `npm run preview`) is running, every save in the app writes this file; the previous version is kept as
+  `data/ownership.backup.json` (`ownership.trogir.backup.json`). Commit `ownership.json` to keep history.
 - **localStorage** – a copy in the browser. If the app is opened without the dev server
   (static `dist/` hosting) it saves only here – the panel then says
   "Saved in this browser only". Use **Export JSON** and replace `data/ownership.json` with it.
@@ -103,7 +169,7 @@ overlaps where a zone border is meant to follow a parcel border are ignored).
 
 **Ownership – the ZK workbook.** Owners, shares and our share come from `061026_ZK DD Prečko.xlsx`
 (6 Oct 2026). "Us" = Opatovina group: Opatovina Projekt, Projekt Maksimus, Flammula, Moneris, Matara,
-Aequus, Curis, Sigillum, Landmark Group – list in `src/config.ts` → `ourOwners`, compared ignoring case.
+Aequus, Curis, Sigillum, Landmark Group – list in `src/project.ts` → `ourOwners`, compared ignoring case.
 Status: 100 % ours → Owned, otherwise Not owned. Records are keyed by plot number. Where the workbook and
 the cadastre use different numbers for the same land, the record says so in its Notes:
 
@@ -160,7 +226,7 @@ opens:
 
 - **Changed** – the differences in words, one tick box per plot. Only ticked plots are changed: owners, our
   share and status are replaced; notes and contact are never touched. The plots in `protectedPlots`
-  (`src/config.ts`: 6390, 3676/2, 6366/1, 6367/1, 6394/3 – set by hand on purpose) are shown as
+  (`src/project.ts`: 6390, 3676/2, 6366/1, 6367/1, 6394/3 – set by hand on purpose) are shown as
   "edited by hand" and are not ticked.
 - **Needs a look** – no change is proposed, the reason is given: no land-registry unit, condominium ownership
   (etažno vlasništvo), sub-shares or a pre-registration (predbilježba), a share without a fraction or without
@@ -182,7 +248,7 @@ such note; the file format is still version 1.
   the same name.
 - Names are compared without regard to case, spaces and additions such as "(predbilježba)" or ", OIB: …";
   shares as exact fractions. The spelling already in the data is kept for an owner who stays.
-- **Ours** = the OIB is in `ourOwnerOibs` **or** the name is in `ourOwners` (both in `src/config.ts`). If a
+- **Ours** = the OIB is in `ourOwnerOibs` **or** the name is in `ourOwners` (both in `src/project.ts`). If a
   name matches but its OIB is not in the list, the list at the end says so – add the OIB to `ourOwnerOibs`.
 - **Our share** = the sum of our companies' shares. **Status**: our share is 1 → Owned; otherwise Not owned,
   except that a Negotiating set by hand stays Negotiating.
@@ -235,8 +301,8 @@ OSS directly, so this function does; the dev server (`npm run dev`, `npm run pre
 - 401 wrong or missing token · 400 the id is not a number · 403 the parcel is not on the map · 502 / 504 OSS
   failed or did not answer in time.
 - Only parcels on the map are accepted (403 otherwise). The list is `server/parcelAllowlist.generated.ts`,
-  written by `scripts/sync-data.mjs` on every `npm run dev` / `npm run build` and also committed; a unit test
-  fails if it does not match `plots.geojson`.
+  written by `scripts/sync-data.mjs` on every `npm run dev` / `npm run build` and also committed; it holds the
+  parcels of every project, and a unit test fails if it does not match their `plots.geojson` files.
 - Each call to OSS may take 15 s and is repeated up to 3 times (after 0.5, 1 and 2 s) on a network error or
   a 5xx answer; the whole request gives up after 25 s (the function is limited to 30 s). OSS failing gives
   502, not answering in time 504.
@@ -249,9 +315,12 @@ with the plots; run `npm run sync-data` and commit `server/parcelAllowlist.gener
 **`POST /api/publish`** with body `{ "doc": <ownership document>, "baseSavedAt": "<savedAt of the published
 version the document was made from>" }` – commits the document to `app/data/ownership.json` on `main` through
 the GitHub Contents API and answers `{ "ok": true, "commit": "<sha>" }`. Not available under the dev server.
+A third key, `"project": "trogir"`, sends the document to that project's file instead
+(`app/data/ownership.trogir.json`; the list is `PROJECT_FILES` in `server/publish.ts`); without it the
+document is Prečko's.
 
-- 401 wrong or missing token · 413 body over 2 MB · 400 the body is not `{ doc, baseSavedAt }` or the document
-  is not a version-1 ownership document (unknown fields are refused too).
+- 401 wrong or missing token · 413 body over 2 MB · 400 the body is not `{ doc, baseSavedAt }`, the project
+  is not known, or the document is not a version-1 ownership document (unknown fields are refused too).
 - It first reads the file as it is on `main`. If its `savedAt` is not `baseSavedAt` → **409**, nothing is
   committed. The same happens if the file changes between that read and the write.
 - A repeated request for a document that is already published answers 200 without a second commit.
@@ -263,13 +332,17 @@ the GitHub Contents API and answers `{ "ok": true, "commit": "<sha>" }`. Not ava
 ## Testing without touching real data
 
 `UPU_OWNERSHIP_FILE=/path/to/copy.json npx vite --port 5174` runs a second server that reads and
-writes a copy instead of `data/ownership.json`. Use that for any automated UI test.
+writes a copy instead of `data/ownership.json`. Use that for any automated UI test. For Trogir set
+`UPU_OWNERSHIP_FILE_TROGIR` the same way (`data/ownership.trogir.json`); set both when a test opens both maps.
 
 ## Settings and translation
 
+- `src/project.ts` – what differs per project: title, data folder, ownership file, `ourOwners`,
+  `ourOwnerOibs`, `protectedPlots`, `cityOwners`, `hasPlan`.
 - `src/config.ts` – status colours, zone thresholds (green ≥ 80 %, yellow ≥ 40 %), land-use
   colours from the plan PDF, basemaps, and `geometryShiftMeters` (x/y shift in metres, currently 0).
-- `src/i18n/strings.ts` – every visible string. Copy, translate, set `locale: 'hr-HR'`.
+- `src/i18n/strings.ts` – every visible string. Copy, translate, set `locale: 'hr-HR'`. What a project words
+  differently is `PROJECT_WORDING` at the end of the file.
 
 ## How percent owned is calculated (`src/lib/zoneStats.ts`)
 

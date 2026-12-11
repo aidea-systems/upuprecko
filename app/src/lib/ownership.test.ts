@@ -30,6 +30,15 @@ describe('owner share check', () => {
   it('has nothing to check without owners', () => {
     expect(checkOwnerShares([]).ok).toBe(true);
   });
+  it('takes an owner without a share as "share not known", not as a mistake', () => {
+    const c = checkOwnerShares([{ name: 'GRAD TROGIR', share: '' }, { name: 'OBNOVA', share: ' ' }]);
+    expect(c).toMatchObject({ ok: true, invalid: [], unknown: 2 });
+    // the shares that are entered still may not exceed the whole plot
+    expect(checkOwnerShares([{ name: 'A', share: '1/2' }, { name: 'B', share: '' }])).toMatchObject({ ok: true, unknown: 1, sumText: '1/2' });
+    expect(checkOwnerShares([{ name: 'A', share: '3/2' }, { name: 'B', share: '' }])).toMatchObject({ ok: false, unknown: 1, invalid: [] });
+    // a share with no name is still summed
+    expect(checkOwnerShares([{ name: '', share: '1/2' }])).toMatchObject({ ok: false, unknown: 0, sumText: '1/2' });
+  });
 });
 
 describe('status and our share', () => {

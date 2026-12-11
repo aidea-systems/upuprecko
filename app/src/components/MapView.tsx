@@ -3,6 +3,7 @@ import maplibregl, { type ExpressionSpecification, type GeoJSONSource } from 'ma
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { FeatureCollection } from 'geojson';
 import { config } from '../config';
+import { project } from '../project';
 import { interiorPoint, type BBox } from '../lib/geo';
 import type { PlotGeometry } from '../types';
 
@@ -346,6 +347,8 @@ function applyAll(map: maplibregl.Map, p: Props) {
     'case',
     ['==', ['get', '_res'], 'unresolved'], 0.01, // invisible but clickable
     ['==', ['get', '_res'], 'not_plot'], plotsMode ? 0.12 : 0.01,
+    // a project that does not colour plots without data: border only, still clickable
+    ['==', ['get', '_status'], 'no_data'], plotsMode && project.fillNoData ? config.plotFillOpacity : 0.01,
     plotsMode ? config.plotFillOpacity : 0.01,
   ]);
   map.setPaintProperty('plots-line', 'line-opacity', plotsMode ? 0.85 : 0.35);

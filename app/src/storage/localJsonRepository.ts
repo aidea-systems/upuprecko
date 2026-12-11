@@ -1,18 +1,20 @@
 import type { OwnershipDoc } from '../types';
 import { config } from '../config';
+import { project } from '../project';
 import { strings as t } from '../i18n/strings';
 import { emptyDoc, normalizeDoc } from '../lib/ownership';
 import type { LoadResult, OwnershipRepository, Persistence, PublishState } from './repository';
 
 /**
- * JSON file in the repo (data/ownership.json, written through the dev server's
- * /api/ownership endpoint) plus a copy in localStorage. Without the endpoint
+ * JSON file in the repo (data/ownership.json - data/ownership.trogir.json for Trogir - written through the
+ * dev server's /api/ownership endpoint) plus a copy in localStorage. Without the endpoint
  * (static hosting) it uses localStorage or the published ownership.seed.json, whichever is newer.
+ * The file, the seed and the localStorage keys are those of the open project (project.ts).
  */
 export class LocalJsonRepository implements OwnershipRepository {
   constructor(
-    private apiUrl = '/api/ownership',
-    private seedUrl = `${import.meta.env.BASE_URL}data/ownership.seed.json`,
+    private apiUrl = project.ownershipApi,
+    private seedUrl = `${import.meta.env.BASE_URL}${project.dataDir}ownership.seed.json`,
   ) {}
 
   private readLocal(): OwnershipDoc | null {

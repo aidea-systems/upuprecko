@@ -1,7 +1,7 @@
 node_modules
 dist
 public/data
-data/ownership.backup.json
+data/*.backup.json
 data/*.tmp
 .env
 .env.*

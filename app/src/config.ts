@@ -1,6 +1,7 @@
 import type { DisplayStatus } from './types';
+import { project } from './project';
 
-/** All tunable settings in one place. */
+/** All tunable settings in one place. What differs between the projects is set in project.ts. */
 export const config = {
   /**
    * Constant shift applied to all geometry when it is loaded, in metres (x = east, y = north).
@@ -8,57 +9,25 @@ export const config = {
    */
   geometryShiftMeters: { x: 0, y: 0 },
 
-  /**
-   * Owners that count as "us". Compared ignoring upper/lower case and extra spaces, and matched at the
-   * start of the name, so "Opatovina projekt d.o.o." = "OPATOVINA PROJEKT D.O.O." and
-   * "LANDMARK GROUP d.o.o. (predbilježba)" counts as Landmark Group.
-   */
-  ourOwners: [
-    'OPATOVINA PROJEKT',
-    'PROJEKT MAKSIMUS',
-    'FLAMMULA NEKRETNINE',
-    'MONERIS NEKRETNINE',
-    'MATARA NEKRETNINE',
-    'AEQUUS NEKRETNINE',
-    'CURIS NEKRETNINE',
-    'SIGILLUM NEKRETNINE',
-    'LANDMARK GROUP',
-  ],
-
-  /**
-   * OIBs of our companies. "Refresh ownership" counts a land-registry owner as ours when its OIB is here
-   * OR its name matches `ourOwners`; a name that matches with an OIB that is not here is reported, so it can be added.
-   */
-  ourOwnerOibs: [
-    '75108231896', // Opatovina projekt d.o.o.
-    '86374543635', // Projekt Maksimus d.o.o.
-    '46094261044', // Landmark Group d.o.o.
-  ],
-
-  /**
-   * Plots whose record was set by hand and differs from the sources on purpose. "Refresh ownership" shows
-   * what the land registry says, but leaves them unticked.
-   */
-  protectedPlots: ['6390', '3676/2', '6366/1', '6367/1', '6394/3'],
+  /** Owners that count as "us", their OIBs, and the plots set by hand - per project, see project.ts. */
+  ourOwners: project.ourOwners,
+  ourOwnerOibs: project.ourOwnerOibs,
+  protectedPlots: project.protectedPlots,
 
   /** "Refresh ownership": pause between two plots, in milliseconds. */
   refreshPauseMs: 1500,
-  /** localStorage key for the refresh token (the secret /api/oss-parcel asks for). */
+  /** localStorage key for the refresh token (the secret /api/oss-parcel asks for); the same for every project. */
   refreshTokenKey: 'upu-precko-zapad.refreshToken',
 
-  /**
-   * Owners that are the City of Zagreb: the name contains one of these (case and spaces ignored), e.g.
-   * "GRAD ZAGREB" or "JAVNO DOBRO U OPĆOJ UPORABI U NEOTUĐIVOM VLASNIŠTVU GRAD ZAGREB, OIB: …".
-   * A plot that is not ours and has no other owner is shown as city-owned.
-   */
-  cityOwners: ['GRAD ZAGREB'],
+  /** Owners that are the city (Zagreb, Trogir): a plot that is not ours and has no other owner is shown as city-owned. */
+  cityOwners: project.cityOwners,
 
-  /** Plot fill colours: by ownership status, plus "city" for plots owned by the City of Zagreb. */
+  /** Plot fill colours: by ownership status, plus "city" for plots owned by the city. */
   statusColors: {
     owned: '#22c55e',
-    negotiating: '#60a5fa',
+    negotiating: '#facc15',
     not_owned: '#ef4444',
-    city: '#facc15',
+    city: '#60a5fa',
     no_data: '#94a3b8',
   } as Record<DisplayStatus, string>,
 
@@ -104,11 +73,20 @@ export const config = {
   glyphs: 'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf',
   font: ['Noto Sans Medium'],
 
-  /** localStorage key for the browser copy of the ownership data. */
-  storageKey: 'upu-precko-zapad.ownership.v1',
+  /** localStorage key for the browser copy of the ownership data (one per project). */
+  storageKey: project.storageKey,
   /** localStorage key: which published version the browser copy was made from (see LocalJsonRepository). */
-  storageBaseKey: 'upu-precko-zapad.ownership.base',
+  storageBaseKey: project.storageBaseKey,
 };
+
+/**
+ * Style of the small colour box of a status in a legend: the status colour, or an empty box in a project
+ * where plots without data are not coloured (fillNoData in project.ts).
+ */
+export const statusSwatch = (s: DisplayStatus): { background: string; boxShadow?: string } =>
+  s === 'no_data' && !project.fillNoData
+    ? { background: 'transparent', boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.75)' }
+    : { background: config.statusColors[s] };
 
 export type Band = 'green' | 'yellow' | 'red' | 'none';
 

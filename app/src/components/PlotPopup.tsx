@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { DisplayStatus, Owner, PlotRecord, Status } from '../types';
 import { STATUSES } from '../types';
 import { config } from '../config';
+import { project } from '../project';
 import { strings as t } from '../i18n/strings';
 import { checkOwnerShares, displayStatus, effectiveShare, mergeOwners, ourShareFromOwners, type RenameCheck } from '../lib/ownership';
 import { fmtArea, fmtDate, fmtPct } from '../lib/format';
@@ -56,6 +57,9 @@ export function PlotPopup(props: Props) {
   const [editing, setEditing] = useState(false);
   const share = effectiveShare(record);
   const shareCheck = checkOwnerShares(record.owners);
+  // how much of the plot lies inside the plan area - said only when it is not all of it; without a plan,
+  // a plot that lies wholly outside the subject plots is simply a neighbouring plot
+  const showInside = Math.abs(plot.area - plot.areaInUpu) > 0.05 && (project.hasPlan || plot.areaInUpu > 0.05);
 
   return (
     <div className="popup">
@@ -121,13 +125,13 @@ export function PlotPopup(props: Props) {
                 {fmtArea(plot.registeredArea)} <span className="muted">{t.plot.registered}</span>
                 <div className="muted small">
                   {t.plot.fromBorders} {fmtArea(plot.area)}
-                  {Math.abs(plot.area - plot.areaInUpu) > 0.05 && ` · ${t.plot.inUpu} ${fmtArea(plot.areaInUpu)}`}
+                  {showInside && ` · ${t.plot.inUpu} ${fmtArea(plot.areaInUpu)}`}
                 </div>
               </>
             ) : (
               <>
                 {fmtArea(plot.area)}
-                {Math.abs(plot.area - plot.areaInUpu) > 0.05 && (
+                {showInside && (
                   <span className="muted"> · {t.plot.inUpu} {fmtArea(plot.areaInUpu)}</span>
                 )}
               </>
@@ -151,7 +155,7 @@ export function PlotPopup(props: Props) {
               ? t.plot.empty
               : record.owners.map((o, i) => (
                   <div key={i}>
-                    {o.name || '—'} <span className="muted">{o.share}</span>
+                    {o.name || '—'} <span className="muted">{o.share || t.plot.shareUnknown}</span>
                   </div>
                 ))}
             {!shareCheck.ok && (

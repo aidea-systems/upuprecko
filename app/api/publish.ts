@@ -1,5 +1,6 @@
-// Vercel function: POST /api/publish, header X-Refresh-Token, body { doc, baseSavedAt }.
-// Commits the ownership document to app/data/ownership.json on main. All logic is in server/publish.ts.
+// Vercel function: POST /api/publish, header X-Refresh-Token, body { doc, baseSavedAt, project? }.
+// Commits the ownership document to the project's file (app/data/ownership.json for Prečko) on main.
+// All logic is in server/publish.ts.
 import { createPublishHandler } from '../server/publish.js';
 
 export const config = { maxDuration: 30 };

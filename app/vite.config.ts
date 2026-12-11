@@ -7,20 +7,30 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-// UPU_OWNERSHIP_FILE lets automated tests use a throwaway copy instead of the real data
-const OWNERSHIP_FILE = process.env.UPU_OWNERSHIP_FILE
-  ? path.resolve(process.env.UPU_OWNERSHIP_FILE)
-  : path.join(root, 'data', 'ownership.json');
+/**
+ * The ownership file of every project, by project slug (the same files as PROJECT_FILES in server/publish.ts).
+ * UPU_OWNERSHIP_FILE and UPU_OWNERSHIP_FILE_TROGIR let automated tests use throwaway copies instead of the real data.
+ */
+const OWNERSHIP_FILES: Record<string, string> = {
+  precko: process.env.UPU_OWNERSHIP_FILE ? path.resolve(process.env.UPU_OWNERSHIP_FILE) : path.join(root, 'data', 'ownership.json'),
+  trogir: process.env.UPU_OWNERSHIP_FILE_TROGIR ? path.resolve(process.env.UPU_OWNERSHIP_FILE_TROGIR) : path.join(root, 'data', 'ownership.trogir.json'),
+};
 const EMPTY_DOC = { version: 1, savedAt: null, plots: {}, reviews: {}, edits: {} };
 
 /**
- * Tiny local API so edits made in the browser are written to data/ownership.json
- * (a file in the repo). GET returns the file, PUT replaces it. The previous version
- * is kept as data/ownership.backup.json. Only active under `vite` / `vite preview`.
+ * Tiny local API so edits made in the browser are written to the project's ownership file in the repo:
+ * /api/ownership is data/ownership.json (Prečko), /api/ownership?project=trogir is data/ownership.trogir.json.
+ * GET returns the file, PUT replaces it. The previous version is kept next to it as *.backup.json.
+ * Only active under `vite` / `vite preview`.
  */
 function ownershipFileApi(): Plugin {
   const handler: Connect.NextHandleFunction = (req, res, next) => {
     if (!req.url || !req.url.startsWith('/api/ownership')) return next();
+    const url = new URL(req.url, 'http://localhost');
+    if (url.pathname !== '/api/ownership') return next();
+    const slug = url.searchParams.get('project') ?? 'precko';
+    const known = Object.prototype.hasOwnProperty.call(OWNERSHIP_FILES, slug);
+    const OWNERSHIP_FILE = known ? OWNERSHIP_FILES[slug] : '';
     const send = (code: number, body: string) => {
       res.statusCode = code;
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -28,6 +38,7 @@ function ownershipFileApi(): Plugin {
       res.end(body);
     };
     (async () => {
+      if (!known) return send(404, '{"error":"unknown project"}');
       if (req.method === 'GET') {
         const txt = await fs.readFile(OWNERSHIP_FILE, 'utf8').catch(() => null);
         return send(200, txt ?? JSON.stringify(EMPTY_DOC));

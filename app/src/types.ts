@@ -39,6 +39,11 @@ export interface PlotProps {
    * Missing on shapes that are not an official parcel.
    */
   oss_parcel_id?: number;
+  /**
+   * true: the plot is not one of the project's own plots - it is on the map to show what lies around them
+   * (Trogir: the parcels that border the workbook's plots). It does not set the first view of the map.
+   */
+  context?: boolean;
 }
 
 export interface ZoneProps {

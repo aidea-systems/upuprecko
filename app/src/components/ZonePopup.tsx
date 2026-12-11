@@ -1,6 +1,6 @@
 import type { ZoneProps } from '../types';
 import { DISPLAY_STATUSES } from '../types';
-import { config, zoneBand } from '../config';
+import { config, statusSwatch, zoneBand } from '../config';
 import { strings as t } from '../i18n/strings';
 import { fmtArea, fmtPct } from '../lib/format';
 import type { ZonePlotEntry, ZoneStats } from '../lib/zoneStats';
@@ -48,11 +48,16 @@ export function ZonePopup({ zone, stats, onPlotClick, onReviewClick }: Props) {
         </h3>
       </div>
       <dl className="rows">
-        <dt>{t.zone.landuse}</dt>
-        <dd>
-          <span className="swatch" style={{ background: config.landuseColors[zone.landuse_code] }} />
-          {t.landuse[zone.landuse_code] ?? zone.landuse_code}
-        </dd>
+        {/* only a zone of an urban plan has a land use */}
+        {zone.landuse_code && (
+          <>
+            <dt>{t.zone.landuse}</dt>
+            <dd>
+              <span className="swatch" style={{ background: config.landuseColors[zone.landuse_code] }} />
+              {t.landuse[zone.landuse_code] ?? zone.landuse_code}
+            </dd>
+          </>
+        )}
         {zone.playground && (
           <>
             <dt>{t.zone.playground}</dt>
@@ -75,7 +80,7 @@ export function ZonePopup({ zone, stats, onPlotClick, onReviewClick }: Props) {
         <dd className="status-counts">
           {DISPLAY_STATUSES.filter((s) => s !== 'city' || stats.displayCounts.city > 0).map((s) => (
             <span key={s} title={t.status[s]}>
-              <i style={{ background: config.statusColors[s] }} /> {t.status[s]}: <b>{stats.displayCounts[s]}</b>
+              <i style={statusSwatch(s)} /> {t.status[s]}: <b>{stats.displayCounts[s]}</b>
             </span>
           ))}
         </dd>

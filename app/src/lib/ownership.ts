@@ -97,24 +97,36 @@ export function ourShareFromOwners(owners: Owner[]): string | null {
 }
 
 export interface ShareCheck {
-  /** true when there is nothing to check or the shares sum to exactly 1 */
+  /**
+   * true when there is nothing to check or the shares sum to exactly 1. With an owner whose share is not
+   * entered the sum cannot be 1 yet: it is then true as long as the shares that are entered do not exceed 1.
+   */
   ok: boolean;
   sum: Frac | null;
   sumText: string;
+  /** shares that are entered but cannot be read */
   invalid: string[];
+  /** owners with a name and no share: the share is not known (e.g. the land registry does not say how a plot divides) */
+  unknown: number;
 }
 
 export function checkOwnerShares(owners: Owner[]): ShareCheck {
   const used = owners.filter((o) => o.name.trim() || o.share.trim());
-  if (used.length === 0) return { ok: true, sum: null, sumText: '', invalid: [] };
+  if (used.length === 0) return { ok: true, sum: null, sumText: '', invalid: [], unknown: 0 };
   let sum: Frac = { n: 0n, d: 1n };
   const invalid: string[] = [];
+  let unknown = 0;
   for (const o of used) {
+    if (!o.share.trim()) {
+      unknown++;
+      continue;
+    }
     const f = parseFraction(o.share);
-    if (!f) invalid.push(o.share || '(empty)');
+    if (!f) invalid.push(o.share);
     else sum = addFrac(sum, f);
   }
-  return { ok: invalid.length === 0 && isOne(sum), sum, sumText: formatFrac(sum), invalid };
+  const sumOk = unknown > 0 ? sum.n <= sum.d : isOne(sum);
+  return { ok: invalid.length === 0 && sumOk, sum, sumText: formatFrac(sum), invalid, unknown };
 }
 
 const norm = (s: string) =>

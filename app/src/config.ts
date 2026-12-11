@@ -21,6 +21,8 @@ export const config = {
 
   /** Owners that are the city (Zagreb, Trogir): a plot that is not ours and has no other owner is shown as city-owned. */
   cityOwners: project.cityOwners,
+  /** Owners that are the State (Republic of Croatia): shown like the city's plots. */
+  stateOwners: project.stateOwners,
 
   /** Plot fill colours: by ownership status, plus "city" for plots owned by the city. */
   statusColors: {

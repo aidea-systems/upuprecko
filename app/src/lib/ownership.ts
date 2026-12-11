@@ -52,14 +52,22 @@ export function isCityOwner(name: string, city: string[] = config.cityOwners): b
   return !!k && city.some((c) => k.includes(ownerKey(c)));
 }
 
+/** Is this owner the State (Republic of Croatia)? The name contains one of config.stateOwners. */
+export function isStateOwner(name: string, state: string[] = config.stateOwners): boolean {
+  return isCityOwner(name, state);
+}
+
 /**
- * What a plot is shown as on the map, in the legend and in lists: its status, or "city" when it is
- * not ours and every owner is the City of Zagreb. Other statuses (also a Negotiating set by hand) stay.
+ * What a plot is shown as on the map, in the legend and in lists: its status, or "city" (State / City)
+ * when its status is State owned, or when it is Not owned and every owner is the city or the State.
+ * Other statuses (also a Negotiating set by hand) stay.
  */
 export function displayStatus(rec: PlotRecord | undefined): DisplayStatus {
   if (!rec) return 'no_data';
+  if (rec.status === 'state') return 'city';
   const owners = rec.owners.filter((o) => o.name.trim());
-  return rec.status === 'not_owned' && owners.length > 0 && owners.every((o) => isCityOwner(o.name)) ? 'city' : rec.status;
+  const publicOwned = owners.length > 0 && owners.every((o) => isCityOwner(o.name) || isStateOwner(o.name));
+  return rec.status === 'not_owned' && publicOwned ? 'city' : rec.status;
 }
 
 /**
@@ -136,6 +144,7 @@ const STATUS_ALIASES: Record<Status, string[]> = {
   owned: ['owned', 'own', 'ours', 'vlasnistvo', 'uvlasnistvu', 'nase', 'kupljeno'],
   negotiating: ['negotiating', 'negotiation', 'pregovori', 'upregovorima', 'pregovara'],
   not_owned: ['notowned', 'nijeuvlasnistvu', 'nijenase', 'tude'],
+  state: ['state', 'stateowned', 'drzava', 'drzavno', 'drzavnovlasnistvo', 'udrzavnomvlasnistvu', 'rh', 'republikahrvatska'],
   no_data: ['nodata', 'nemapodataka', 'unknown', 'nepoznato'],
 };
 

@@ -86,11 +86,11 @@ export function ourShareOf(rows: RegistryRow[]): Frac {
 
 /**
  * Status from our share: everything is ours → Owned; otherwise Not owned,
- * except that a Negotiating set by hand is kept.
+ * except that a Negotiating or State owned set by hand is kept.
  */
 export function deriveStatus(ourShare: Frac, existing: Status): Status {
   if (isOne(ourShare)) return 'owned';
-  return existing === 'negotiating' ? 'negotiating' : 'not_owned';
+  return existing === 'negotiating' || existing === 'state' ? existing : 'not_owned';
 }
 
 /** Owners that match our company names but whose OIB is not in config.ourOwnerOibs. */

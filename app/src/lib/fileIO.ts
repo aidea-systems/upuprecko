@@ -101,7 +101,7 @@ export async function exportExcel(doc: OwnershipDoc, features: PlotProps[], stat
   const zoneRows = stats.map((s) => [
     s.zone, zoneLanduse[s.zone] ?? '', +s.totalOverlap.toFixed(1), +s.countedArea.toFixed(1), +s.ownedArea.toFixed(1),
     pct(s.pctArea), s.plotCount, pct(s.pctCount), s.statusCounts.owned, s.statusCounts.negotiating,
-    s.statusCounts.not_owned, s.statusCounts.no_data, +s.excludedReview.area.toFixed(1),
+    s.statusCounts.not_owned + s.statusCounts.state, s.statusCounts.no_data, // State owned is not ours: in Not owned +s.excludedReview.area.toFixed(1),
   ]);
   const reviewRows = features
     .filter((f) => f.kind === 'review')

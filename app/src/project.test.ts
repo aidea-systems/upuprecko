@@ -61,8 +61,9 @@ describe('the wording of a project', () => {
   it('speaks of subject plots and the City of Trogir in Trogir, of zones and the City of Zagreb in Prečko', () => {
     const trogir = stringsFor('trogir');
     const precko = stringsFor('precko');
-    expect(trogir.status.city).toBe('City of Trogir');
-    expect(precko.status.city).toBe('City of Zagreb');
+    expect(trogir.status.city).toBe('State / City of Trogir');
+    expect(precko.status.city).toBe('State / City of Zagreb');
+    expect(trogir.status.state).toBe('State owned');
     expect(trogir.summary.whole).toBe('Subject plots');
     expect(trogir.plot.noZone).toBe('Neighbouring plot');
     // the texts a project without a plan shows (the plan's own layers and legend are hidden there)

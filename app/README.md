@@ -67,7 +67,7 @@ The same app with its own data. What is different:
   What the workbook and OSS say differently is in `../trogir-map-data/ownership_import_report.txt` and in the
   notes of the plot.
 - **Who is "us".** Nobody yet: `ourOwners` of Trogir in `src/project.ts` is empty, so every plot is Not owned
-  (blue where the only owner is the City of Trogir; the plots around have No data). Set plots to Owned in the app, or add the company to
+  (blue – State / City of Trogir – where the only owner is the City of Trogir; the plots around have No data). Set plots to Owned in the app, or add the company to
   `ourOwners` (and to `OUR_OWNERS` in the import script).
 - **Update.** In k.o. Trogir the cadastre and the land registry are not harmonised, and OSS links a parcel to
   no land-registry unit. Update therefore lists every Trogir plot (the 57 around included) under "Needs a
@@ -90,10 +90,15 @@ Everything below describes the Prečko map; Trogir works the same way except as 
   panel opens, the map moves it clear. Empty fields are left out and long notes show their first line until
   opened.
 - **Colours of the plots**: green Owned, yellow Negotiating, red Not owned, grey No data – and **blue for
-  plots of the City of Zagreb**. "City of Zagreb" is not a status you set: a plot is shown that way when its
-  status is Not owned and every owner is the City (the owner's name contains one of `cityOwners` in
-  `src/project.ts`, i.e. "GRAD ZAGREB"). The legend, the zone details and the lists count these plots apart;
-  the stored status stays Not owned, and the percent-owned figures and the Excel export are unchanged.
+  plots of the State or the City** (legend row "State / City of Zagreb"). A plot is blue when
+  - its status is **State owned** – a status you set by hand (Edit → Status), or import as "state owned" /
+    "državno vlasništvo"; Update keeps it unless the plot has become wholly ours; or
+  - its status is Not owned and every owner is the City or the State (the owner's name contains one of
+    `cityOwners` – "GRAD ZAGREB" – or `stateOwners` – "REPUBLIKA HRVATSKA" – in `src/project.ts`). This is
+    worked out from the owners; the stored status stays Not owned.
+
+  The legend, the zone details and the lists count the blue plots apart. They count as not ours in the
+  percent-owned figures; in the Excel export a State owned plot has that status and is counted under Not owned.
 - **On a phone** (or a window narrower than 900 px) the map fills the screen. Two buttons at the bottom open
   the menu and the zone list as sheets from the bottom; plot and zone details open the same way (instead of the panel at the right), one sheet at
   a time. The limit is `COMPACT_QUERY` in `src/lib/useCompact.ts`; the layout rules are at the end of
@@ -338,7 +343,7 @@ writes a copy instead of `data/ownership.json`. Use that for any automated UI te
 ## Settings and translation
 
 - `src/project.ts` – what differs per project: title, data folder, ownership file, `ourOwners`,
-  `ourOwnerOibs`, `protectedPlots`, `cityOwners`, `hasPlan`.
+  `ourOwnerOibs`, `protectedPlots`, `cityOwners`, `stateOwners`, `hasPlan`, `fillNoData`.
 - `src/config.ts` – status colours, zone thresholds (green ≥ 80 %, yellow ≥ 40 %), land-use
   colours from the plan PDF, basemaps, and `geometryShiftMeters` (x/y shift in metres, currently 0).
 - `src/i18n/strings.ts` – every visible string. Copy, translate, set `locale: 'hr-HR'`. What a project words

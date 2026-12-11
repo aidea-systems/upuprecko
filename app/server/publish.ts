@@ -38,7 +38,7 @@ const isStr = (v: unknown, max: number): v is string => typeof v === 'string' &&
 const isDate = (v: unknown): v is string => isStr(v, 40) && !Number.isNaN(Date.parse(v));
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const onlyKeys = (o: Obj, allowed: string[]) => Object.keys(o).every((k) => allowed.includes(k));
-const STATUSES = ['owned', 'negotiating', 'not_owned', 'no_data'];
+const STATUSES = ['owned', 'negotiating', 'not_owned', 'state', 'no_data'];
 
 class Invalid extends Error {}
 const need = (ok: boolean, what: string): void => {

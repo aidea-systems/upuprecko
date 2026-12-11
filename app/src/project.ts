@@ -46,6 +46,8 @@ export interface ProjectSettings {
    * A plot that is not ours and has no other owner is shown as city-owned.
    */
   cityOwners: string[];
+  /** Owners that are the State, matched like cityOwners; such plots are shown with the city's (State / City). */
+  stateOwners: string[];
 
   /**
    * true: the project has an urban plan (UPU) - zones with a land use, roads and the plan boundary.
@@ -90,6 +92,7 @@ const precko: ProjectSettings = {
   ],
   protectedPlots: ['6390', '3676/2', '6366/1', '6367/1', '6394/3'],
   cityOwners: ['GRAD ZAGREB'],
+  stateOwners: ['REPUBLIKA HRVATSKA'],
   hasPlan: true,
   fillNoData: true,
 };
@@ -110,6 +113,7 @@ const trogir: ProjectSettings = {
   ourOwnerOibs: [],
   protectedPlots: [],
   cityOwners: ['GRAD TROGIR'],
+  stateOwners: ['REPUBLIKA HRVATSKA'],
   hasPlan: false,
   fillNoData: false,
 };

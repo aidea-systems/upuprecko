@@ -111,6 +111,7 @@ describe('publish: what it accepts', () => {
       [{ ...makeDoc(), somethingElse: 1 }, 'document'],
       [{ ...makeDoc(), registryCheckedAt: 'x' }, 'registryCheckedAt'],
       [makeDoc({ plots: { '1': { ...rec(), status: 'mine' as never } } }), 'plots["1"].status'],
+      [makeDoc({ plots: { '1': { ...rec(), status: 'city' as never } } }), 'plots["1"].status'], // shown, never stored
       [makeDoc({ plots: { '1': { ...rec(), owners: [{ name: 'A', share: '1', oib: '11111111111' } as never] } } }), 'plots["1"].owners'],
       [makeDoc({ plots: { '1': { ...rec(), notes: 5 as never } } }), 'plots["1"] (ourShare, contact, notes)'],
       [makeDoc({ plots: { '1': { ...rec(), secret: 'x' } as never } }), 'plots["1"]'],
@@ -128,6 +129,7 @@ describe('publish: what it accepts', () => {
     const checked = checkDoc(normalizeDoc(real));
     expect('doc' in checked && checked.doc).toEqual(real);
     const edited = makeDoc({
+      plots: { ...makeDoc().plots, '9': rec({ status: 'state', owners: [{ name: 'REPUBLIKA HRVATSKA', share: '1' }] }) },
       reviews: { r1: { type: 'plot', plotNumber: '1', resolvedAt: NOW }, r2: { type: 'not_plot', resolvedAt: NOW } },
       edits: {
         a: { plotNumber: '77', editedAt: NOW },

@@ -43,11 +43,12 @@ interface Props {
   onUndoReview?: () => void;
 }
 
-export function StatusChip({ status }: { status: DisplayStatus }) {
+/** label: text instead of the status name, e.g. "State owned" for a plot shown in the State / City colour */
+export function StatusChip({ status, label }: { status: DisplayStatus; label?: string }) {
   return (
     <span className="chip" style={{ background: config.statusColors[status] + '33', borderColor: config.statusColors[status] }}>
       <i style={{ background: config.statusColors[status] }} />
-      {t.status[status]}
+      {label ?? t.status[status]}
     </span>
   );
 }
@@ -147,7 +148,7 @@ export function PlotPopup(props: Props) {
           </dd>
           <dt>{t.plot.status}</dt>
           <dd>
-            <StatusChip status={displayStatus(record)} />
+            <StatusChip status={displayStatus(record)} label={record.status === 'state' ? t.status.state : undefined} />
           </dd>
           <dt>{t.plot.owners}</dt>
           <dd>

@@ -68,7 +68,8 @@ const base = {
     owned: 'Owned',
     negotiating: 'Negotiating',
     not_owned: 'Not owned',
-    city: 'City of Zagreb',
+    state: 'State owned',
+    city: 'State / City of Zagreb',
     no_data: 'No data',
   },
 
@@ -233,7 +234,7 @@ const base = {
     nothing: 'Nothing to import.',
     noPlotColumn: 'No "plot number" column found. Expected columns: plot number, status, owners, shares, notes.',
     missingPlotNumber: 'Empty plot number',
-    badStatus: (v: string) => `Unknown status "${v}" (use owned, negotiating, not owned, no data)`,
+    badStatus: (v: string) => `Unknown status "${v}" (use owned, negotiating, not owned, state owned, no data)`,
     shareCountMismatch: (o: number, s: number) => `${o} owner(s) but ${s} share(s)`,
     duplicateRow: (first: number) => `Same plot number as row ${first}; this row wins`,
     jsonReplace: (p: number, r: number, e: number) =>
@@ -369,7 +370,7 @@ type Wording<T> = T extends (...args: never[]) => unknown ? T : T extends readon
 const PROJECT_WORDING: Record<string, Wording<Strings>> = {
   trogir: {
     layers: { zones: 'Outline of the subject plots' },
-    status: { city: 'City of Trogir' },
+    status: { city: 'State / City of Trogir' },
     plot: { zone: 'Group', noZone: 'Neighbouring plot', outsideUpu: 'Neighbouring plot', inUpu: 'in the subject plots' },
     zone: { title: '', area: 'Area', allPlots: 'All subject plots', noPlots: 'No plots.' },
     summary: { title: 'Summary', zones: 'Subject plots', whole: 'Subject plots' },

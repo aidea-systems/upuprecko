@@ -1,14 +1,16 @@
 import type { FeatureCollection, Polygon, MultiPolygon } from 'geojson';
 export type { Polygon };
 
-export type Status = 'owned' | 'negotiating' | 'not_owned' | 'no_data';
-export const STATUSES: Status[] = ['owned', 'negotiating', 'not_owned', 'no_data'];
+/** state = owned by the State (Republic of Croatia), set by hand; shown together with the city's plots. */
+export type Status = 'owned' | 'negotiating' | 'not_owned' | 'state' | 'no_data';
+export const STATUSES: Status[] = ['owned', 'negotiating', 'not_owned', 'state', 'no_data'];
 
 /**
- * What a plot is shown as. The same as its status, except that a plot that is not ours and belongs
- * wholly to the City of Zagreb is shown as "city" - worked out from the owners, never stored.
+ * What a plot is shown as. The same as its status, except "city" (one colour, one legend row: State / City):
+ * a plot with status State owned, or a Not owned plot whose every owner is the city or the State
+ * (worked out from the owners, never stored).
  */
-export type DisplayStatus = Status | 'city';
+export type DisplayStatus = Exclude<Status, 'state'> | 'city';
 export const DISPLAY_STATUSES: DisplayStatus[] = ['owned', 'negotiating', 'not_owned', 'city', 'no_data'];
 
 export interface ZoneOverlap {

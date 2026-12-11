@@ -57,7 +57,7 @@ const emptyStats = (zone: string): ZoneStats => ({
   plotCount: 0,
   ownedCount: 0,
   pctCount: null,
-  statusCounts: { owned: 0, negotiating: 0, not_owned: 0, no_data: 0 },
+  statusCounts: { owned: 0, negotiating: 0, not_owned: 0, state: 0, no_data: 0 },
   displayCounts: { owned: 0, negotiating: 0, not_owned: 0, city: 0, no_data: 0 },
   excludedReview: { area: 0, featureIds: [] },
   notPlotArea: 0,

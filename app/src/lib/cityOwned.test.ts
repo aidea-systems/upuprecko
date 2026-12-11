@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { OwnershipDoc, PlotProps, PlotRecord } from '../types';
 import { config } from '../config';
-import { displayStatus, isCityOwner } from './ownership';
+import { displayStatus, isCityOwner, isStateOwner, parseStatus } from './ownership';
+import { deriveStatus } from './registryRefresh';
 import { computeZoneStats } from './zoneStats';
 
 const rec = (over: Partial<PlotRecord> = {}): PlotRecord => ({ status: 'not_owned', owners: [], ourShare: '0', contact: '', notes: '', updatedAt: null, ...over });
@@ -16,6 +17,29 @@ describe('isCityOwner', () => {
   it('does not take a company or a person with Zagreb in the name for the City', () => {
     for (const n of ['ZAGREBAČKA-HORVAĆANSKA RESIDENCE 1 d.o.o.', 'ZAGREBAČKI HOLDING d.o.o.', 'OPATOVINA PROJEKT d.o.o.', 'IVIĆ IVO, ZAGREB', ''])
       expect(isCityOwner(n), n).toBe(false);
+  });
+});
+
+describe('State owned', () => {
+  it('is a status of its own, shown together with the city (one colour, one legend row)', () => {
+    expect(displayStatus(rec({ status: 'state' }))).toBe('city');
+    expect(displayStatus(rec({ status: 'state', owners: [{ name: 'IVIĆ IVO', share: '1' }] }))).toBe('city');
+  });
+  it('is worked out for a Not owned plot whose owners are all the State, or the State and the City', () => {
+    expect(isStateOwner('REPUBLIKA HRVATSKA')).toBe(true);
+    expect(isStateOwner('Republika  Hrvatska, OIB: 52634238587')).toBe(true);
+    expect(isStateOwner('HRVATSKE ŠUME d.o.o.')).toBe(false);
+    expect(displayStatus(rec({ owners: [{ name: 'REPUBLIKA HRVATSKA', share: '1' }] }))).toBe('city');
+    expect(displayStatus(rec({ owners: [{ name: 'REPUBLIKA HRVATSKA', share: '1/2' }, { name: CITY, share: '1/2' }] }))).toBe('city');
+    expect(displayStatus(rec({ owners: [{ name: 'REPUBLIKA HRVATSKA', share: '1/2' }, { name: 'IVIĆ IVO', share: '1/2' }] }))).toBe('not_owned');
+    expect(displayStatus(rec({ status: 'negotiating', owners: [{ name: 'REPUBLIKA HRVATSKA', share: '1' }] }))).toBe('negotiating');
+  });
+  it('is read from an import in English or Croatian', () => {
+    for (const v of ['State owned', 'state', 'državno vlasništvo', 'RH']) expect(parseStatus(v), v).toBe('state');
+  });
+  it('counts as not ours, and Update keeps it unless the plot became wholly ours', () => {
+    expect(deriveStatus({ n: 0n, d: 1n }, 'state')).toBe('state');
+    expect(deriveStatus({ n: 1n, d: 1n }, 'state')).toBe('owned');
   });
 });
 
@@ -55,7 +79,7 @@ describe('city-owned plots in the zone figures', () => {
 
   it('are counted apart for display, while the stored statuses and the percentages stay as they were', () => {
     expect(s.displayCounts).toEqual({ owned: 1, negotiating: 0, not_owned: 1, city: 1, no_data: 0 });
-    expect(s.statusCounts).toEqual({ owned: 1, negotiating: 0, not_owned: 2, no_data: 0 });
+    expect(s.statusCounts).toEqual({ owned: 1, negotiating: 0, not_owned: 2, state: 0, no_data: 0 });
     expect(s.pctArea).toBeCloseTo(1 / 3);
     expect(s.pctCount).toBeCloseTo(1 / 3);
     expect(s.plots.map((p) => [p.plotNumber, p.status, p.display])).toEqual([['1', 'owned', 'owned'], ['2', 'not_owned', 'city'], ['3', 'not_owned', 'not_owned']]);
